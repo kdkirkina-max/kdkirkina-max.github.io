@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStart - Обучение программированию</title>
+    <!-- Подключение Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Подключение иконок Bootstrap (для стрелок и т.д.) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        /* Кастомные стили для соответствия макету */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Стили для серых заглушек изображений */
+        .placeholder-img {
+            background-color: #e0e0e0;
+            background-image: linear-gradient(45deg, #d0d0d0 25%, transparent 25%, transparent 75%, #d0d0d0 75%, #d0d0d0), 
+                              linear-gradient(45deg, #d0d0d0 25%, transparent 25%, transparent 75%, #d0d0d0 75%, #d0d0d0);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            border: 1px solid #ccc;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            min-height: 150px; /* Минимальная высота */
+            border-radius: 20px; /* Скругление как на макете */
+        }
+        
+        /* Крестики на заглушках (эмуляция) */
+        .placeholder-img::before, .placeholder-img::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background-color: #999;
+            top: 50%;
+            left: 0;
+        }
+        .placeholder-img::before { transform: rotate(15deg); }
+        .placeholder-img::after { transform: rotate(-15deg); }
+
+        /* Стили для карточек */
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            background-color: #f8f9fa;
+            margin-bottom: 20px;
+            overflow: hidden;
+            height: 100%;
+        }
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            padding: 1rem;
+        }
+        .card-img-top {
+            padding: 15px;
+            height: 180px; /* Фиксированная высота для картинок */
+        }
+        .card-img-top .placeholder-img {
+            border-radius: 20px;
+        }
+
+        /* Кнопки */
+        .btn-custom {
+            background-color: #b0b0b0;
+            color: white;
+            border-radius: 20px;
+            border: none;
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #909090;
+            color: white;
+        }
+
+        /* Навигация */
+        .navbar {
+            background-color: #e9ecef;
+            border-bottom: 1px solid #ddd;
+        }
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        /* Форма */
+        .form-control {
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            background-color: #f0f0f0;
+            padding: 10px 20px;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #e9ecef;
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 1px solid #ddd;
+        }
+        footer h5 {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        footer a {
+            color: #555;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        footer a:hover {
+            color: #000;
+        }
+
+        /* Секция "О нас" (для второй страницы) */
+        .about-section {
+            padding: 50px 0;
+        }
+        .about-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Заголовки секций */
+        h2 {
+            font-weight: bold;
+            margin-bottom: 30px;
+            margin-top: 40px;
+        }
+
+        /* Карусель (кастомная настройка) */
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            filter: invert(100%);
+            width: 2rem;
+            height: 2rem;
+        }
+        .carousel-item .row {
+            justify-content: center;
+        }
+
+        /* Адаптив для карточек в карусели */
+        @media (max-width: 768px) {
+            .carousel-item .col-md-4 {
+                display: none; /* Скрываем лишние элементы на мобилках */
+            }
+            .carousel-item .col-md-4:first-child {
+                display: block; /* Показываем только первый */
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= НАВИГАЦИЯ ================= -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <!-- Заглушка логотипа -->
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #ccc; border: 1px solid #999;"></div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#">О платформе</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Курсы</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Обучение</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Партнёрам</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Контакты</a></li>
+                </ul>
+                <!-- Блок авторизации -->
+<div class="d-flex align-items-center gap-2">
+    <!-- Статус пользователя (скрыт по умолчанию, пока идет загрузка) -->
+    <span id="userStatus" class="small text-muted d-none"></span>
+
+    <!-- Кнопка входа через GitHub -->
+    <button id="loginGithub" class="btn btn-dark d-flex align-items-center gap-2" style="border-radius: 20px;">
+        <i class="bi bi-github"></i> Войти через GitHub
+    </button>
+
+    <!-- Кнопка выхода (скрыта по умолчанию) -->
+    <button id="signOutBtn" class="btn btn-outline-danger" style="display:none; border-radius: 20px;">
+        Выйти
+    </button>
+</div>
+                <form class="d-flex gap-2">
+                    <input class="form-control me-2" type="search" placeholder="поиск" aria-label="Search" style="width: 150px;">
+                    <button class="btn btn-outline-secondary" type="button">Личный кабинет</button>
+                    <button class="btn btn-secondary" type="button">Записаться</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= ГЛАВНАЯ СТРАНИЦА (Герой) ================= -->
+    <div class="container mt-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="display-5 fw-bold">Стань<br>разработчиком<br>с нуля</h1>
+                <p class="lead text-muted mt-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+                <button class="btn btn-custom mt-3">Выбрать курс</button>
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0">
+                <div class="placeholder-img" style="height: 300px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= НАПРАВЛЕНИЯ ОБУЧЕНИЯ ================= -->
+    <div class="container">
+        <h2>Направления обучения</h2>
+        <div class="row g-4">
+            <!-- Карточка 1 -->
+            <div class="col-md-4 col-lg-2">
+                <div class="card h-100">
+                    <div class="card-img-top">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">Python</h6>
+                        <button class="btn btn-custom btn-sm mt-2">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Карточка 2 -->
+            <div class="col-md-4 col-lg-2">
+                <div class="card h-100">
+                    <div class="card-img-top">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">JavaScript</h6>
+                        <button class="btn btn-custom btn-sm mt-2">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Карточка 3 -->
+            <div class="col-md-4 col-lg-2">
+                <div class="card h-100">
+                    <div class="card-img-top">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">Java</h6>
+                        <button class="btn btn-custom btn-sm mt-2">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Карточка 4 -->
+            <div class="col-md-4 col-lg-2 d-none d-lg-block">
+                <div class="card h-100">
+                    <div class="card-img-top">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">C++</h6>
+                        <button class="btn btn-custom btn-sm mt-2">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Карточка 5 -->
+            <div class="col-md-4 col-lg-2 d-none d-lg-block">
+                <div class="card h-100">
+                    <div class="card-img-top">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">Data Science</h6>
+                        <button class="btn btn-custom btn-sm mt-2">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Карточка 6 -->
+            <div class="col-md-4 col-lg-2 d-none d-lg-block">
+                <div class="card h-100">
+                    <div class="card-img-top">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold">QA</h6>
+                        <button class="btn btn-custom btn-sm mt-2">Подробнее</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ПОПУЛЯРНЫЕ КУРСЫ ================= -->
+    <div class="container">
+        <h2>Популярные курсы</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-img-top" style="height: 200px;">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">JavaScript Pro</h5>
+                        <p class="text-muted small">4 месяца</p>
+                        <h4 class="fw-bold">32 000 ₽</h4>
+                        <button class="btn btn-custom mt-2">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-img-top" style="height: 200px;">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Python с нуля</h5>
+                        <p class="text-muted small">3 месяца</p>
+                        <h4 class="fw-bold">25 000 ₽</h4>
+                        <button class="btn btn-custom mt-2">Записаться</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-img-top" style="height: 200px;">
+                        <div class="placeholder-img"></div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold">Java Developer</h5>
+                        <p class="text-muted small">5 месяцев</p>
+                        <h4 class="fw-bold">40 000 ₽</h4>
+                        <button class="btn btn-custom mt-2">Записаться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ПРЕИМУЩЕСТВА ================= -->
+    <div class="container">
+        <h2>Преимущества</h2>
+        <div class="row text-center g-3">
+            <div class="col-6 col-md-2">
+                <div class="card py-4">
+                    <div class="mb-2"><i class="bi bi-briefcase fs-1"></i></div>
+                    <small>Практика</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="card py-4">
+                    <div class="mb-2"><i class="bi bi-person-check fs-1"></i></div>
+                    <small>Ментор</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="card py-4">
+                    <div class="mb-2"><i class="bi bi-award fs-1"></i></div>
+                    <small>Сертификат</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="card py-4">
+                    <div class="mb-2"><i class="bi bi-clock fs-1"></i></div>
+                    <small>Гибкий график</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <div class="card py-4">
+                    <div class="mb-2"><i class="bi bi-briefcase-fill fs-1"></i></div>
+                    <small>Трудоустройство</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ПРЕПОДАВАТЕЛИ (Карусель) ================= -->
+    <div class="container">
+        <h2>Преподаватели</h2>
+        <div id="teachersCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card p-3 text-center">
+                                <div class="rounded-circle bg-secondary mx-auto mb-3" style="width: 80px; height: 80px;"></div>
+                                <h5>Анна Петрова</h5>
+                                <p class="text-muted small">JavaScript, 6 лет</p>
+                                <p class="small text-muted">Sed do eiusmod tempor incididunt ut labore.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-none d-md-block">
+                            <div class="card p-3 text-center">
+                                <div class="rounded-circle bg-secondary mx-auto mb-3" style="width: 80px; height: 80px;"></div>
+                                <h5>Иван Иванов</h5>
+                                <p class="text-muted small">Python, 5 лет</p>
+                                <p class="small text-muted">Lorem ipsum dolor sit amet.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-none d-md-block">
+                            <div class="card p-3 text-center">
+                                <div class="rounded-circle bg-secondary mx-auto mb-3" style="width: 80px; height: 80px;"></div>
+                                <h5>Мария Смирнова</h5>
+                                <p class="text-muted small">Java, 8 лет</p>
+                                <p class="small text-muted">Consectetur adipiscing elit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Можно добавить другие слайды -->
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#teachersCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Предыдущий</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#teachersCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Следующий</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= ОТЗЫВЫ ================= -->
+    <div class="container mt-5">
+        <h2>Отзывы</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-secondary me-3" style="width: 50px; height: 50px;"></div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Анна Б.</h6>
+                            <small class="text-muted">Java Script Pro, Анна Петрова</small>
+                        </div>
+                    </div>
+                    <p class="small">Sed do eiusmod tempor incididunt ut labore. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+                </div>
+            </div>
+            <div class="col-md-6 d-none d-md-block">
+                <div class="card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle bg-secondary me-3" style="width: 50px; height: 50px;"></div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Дмитрий К.</h6>
+                            <small class="text-muted">Python с нуля, Иван Иванов</small>
+                        </div>
+                    </div>
+                    <p class="small">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ФОРМА ЗАПИСИ ================= -->
+    <div class="container mt-5 mb-5">
+        <h2>Записаться на курс</h2>
+        <form>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Имя">
+                </div>
+                <div class="col-md-6">
+                    <input type="email" class="form-control" placeholder="Email">
+                </div>
+                <div class="col-md-6">
+                    <input type="tel" class="form-control" placeholder="Телефон">
+                </div>
+                <div class="col-md-6">
+                    <select class="form-select form-control" style="border-radius: 20px;">
+                        <option selected>Выберите курс</option>
+                        <option value="1">Python</option>
+                        <option value="2">JavaScript</option>
+                        <option value="3">Java</option>
+                    </select>
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-custom w-100 py-3">Записаться</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ================= ФУТЕР ================= -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>О платформе</h5>
+                    <a href="#">О нас</a>
+                    <a href="#">Преподаватели</a>
+                    <a href="#">Отзывы</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Курсы</h5>
+                    <a href="#">Python</a>
+                    <a href="#">JavaScript</a>
+                    <a href="#">Java</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Обучение</h5>
+                    <a href="#">Форматы</a>
+                    <a href="#">Оплата</a>
+                    <a href="#">Сертификация</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Помощь</h5>
+                    <a href="#">FAQ</a>
+                    <a href="#">Поддержка</a>
+                </div>
+            </div>
+            <div class="row mt-4 pt-3 border-top">
+                <div class="col-md-6 small text-muted">
+                    &copy; 2024 CodeStart. Все права защищены.
+                </div>
+                <div class="col-md-6 text-end">
+                    <!-- Соцсети (заглушки) -->
+                    <span class="d-inline-block bg-secondary rounded-circle me-2" style="width: 30px; height: 30px;"></span>
+                    <span class="d-inline-block bg-secondary rounded-circle" style="width: 30px; height: 30px;"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение Bootstrap JS (для работы карусели и меню) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+        
+        // Импортируем модули для работы с авторизацией
+        import { 
+          getAuth, 
+          signInWithPopup, 
+          signOut, 
+          GithubAuthProvider,
+          onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+      
+        // Ваша конфигурация
+        const firebaseConfig = {
+          apiKey: "AIzaSyB067OnTYsV7s2SkVX_TF2c41PVdj3Vc30",
+          authDomain: "nov-3d050.firebaseapp.com",
+          projectId: "nov-3d050",
+          storageBucket: "nov-3d050.firebasestorage.app",
+          messagingSenderId: "984776671217",
+          appId: "1:984776671217:web:5f10d1be6cfbd871d40e50",
+          measurementId: "G-28BKK2CYG3"
+        };
+      
+        // Инициализация Firebase и Auth
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+      
+        // Получаем элементы интерфейса
+        const loginGithubBtn = document.getElementById('loginGithub');
+        const signOutBtn = document.getElementById('signOutBtn');
+        const userStatus = document.getElementById('userStatus');
+      
+        // Вход через GitHub
+        if(loginGithubBtn) {
+            loginGithubBtn.addEventListener('click', () => {
+              const provider = new GithubAuthProvider();
+              signInWithPopup(auth, provider)
+                .then((result) => {
+                    console.log("Успешный вход через GitHub:", result.user);
+                })
+                .catch((error) => {
+                    console.error("Ошибка входа GitHub:", error);
+                    alert("Не удалось войти через GitHub. Проверьте консоль.");
+                });
+            });
+        }
+      
+        // Выход из аккаунта
+        if(signOutBtn) {
+            signOutBtn.addEventListener('click', () => {
+              signOut(auth)
+                .then(() => console.log("Вы вышли из аккаунта"))
+                .catch((error) => console.error("Ошибка при выходе:", error));
+            });
+        }
+      
+        // Слушатель состояния авторизации
+        onAuthStateChanged(auth, (user) => {
+          if (user) {
+            // Пользователь вошел
+            if(userStatus) {
+                userStatus.textContent = `Привет, ${user.displayName || user.email}!`;
+                userStatus.classList.remove('d-none');
+            }
+            if(loginGithubBtn) loginGithubBtn.style.display = 'none';
+            if(signOutBtn) signOutBtn.style.display = 'inline-block';
+          } else {
+            // Пользователь вышел
+            if(userStatus) {
+                userStatus.textContent = "Вы не авторизованы";
+                // Если хотите скрывать текст, когда не авторизован, оставьте d-none. 
+                // Если хотите показывать, уберите класс d-none ниже:
+                // userStatus.classList.remove('d-none'); 
+            }
+            if(loginGithubBtn) loginGithubBtn.style.display = 'flex'; // flex для выравнивания иконки
+            if(signOutBtn) signOutBtn.style.display = 'none';
+          }
+        });
+      </script>
+</body>
+</html>
