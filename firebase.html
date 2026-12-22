@@ -7,56 +7,32 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      overflow: hidden;
-      position: relative;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; overflow: hidden; position: relative;
     }
-    /* Снежинки */
     .snowflake {
-      position: absolute;
-      top: -20px;
-      color: #e2e8f0;
-      font-size: 1.2rem;
-      user-select: none;
-      pointer-events: none;
-      animation: fall linear infinite;
+      position: absolute; top: -20px; color: #e2e8f0; font-size: 1.2rem;
+      user-select: none; pointer-events: none; animation: fall linear infinite;
     }
     @keyframes fall {
       0% { transform: translateY(0) rotate(0deg); opacity: 1; }
       100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
     }
-    /* Стеклянная карточка */
     .glass-card {
       background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
-      padding: 40px;
-      width: 90%;
-      max-width: 450px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-      text-align: center;
-      z-index: 10;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px;
+      padding: 40px; width: 90%; max-width: 450px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); text-align: center; z-index: 10;
     }
     h2 { font-weight: 500; margin-bottom: 25px; font-size: 1.4rem; color: #38bdf8; }
     button {
-      width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      border: none;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      width: 100%; padding: 12px; margin: 8px 0; border: none;
+      border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
     }
     #loginGoogle { background-color: #ef4444; color: #fff; }
     #loginGoogle:hover { background-color: #dc2626; box-shadow: 0 0 15px rgba(175, 238, 238, 0.4); }
@@ -64,29 +40,25 @@
     #loginGithub:hover { background-color: #1e293b; box-shadow: 0 0 15px rgba(51, 65, 85, 0.4); }
     #signOutBtn { background-color: rgba(255, 255, 255, 0.1); color: #fda4af; border: 1px solid rgba(255, 255, 255, 0.1); }
     #signOutBtn:hover { background: rgba(255, 255, 255, 0.2); }
-    /* Поля ввода и база данных */
     #dbSection { margin-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; text-align: left; }
     #dbSection h3 { font-size: 1.1rem; margin-bottom: 15px; color: #cbd5e1; }
     #messageInput {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
-      margin-bottom: 10px;
-      outline: none;
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05); color: #fff; margin-bottom: 10px; outline: none;
     }
     #sendBtn { background-color: #0ea5e9; color: #fff; }
     #sendBtn:hover { background-color: #0284c7; }
-    #output { font-size: 0.9rem; color: #94a3b8; background: rgba(0, 0, 0, 0.2); padding: 10px; border-radius: 8px; margin-top: 10px; }
+    #output {
+      font-size: 0.9rem; color: #94a3b8; background: rgba(0, 0, 0, 0.2);
+      padding: 10px; border-radius: 8px; margin-top: 10px;
+      max-height: 180px; overflow-y: auto;
+    }
+    #output p { margin: 6px 0; padding-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
   </style>
 </head>
 <body>
-
   <div class="glass-card">
     <h2 id="userStatus">Загрузка...</h2>
-    
     <button id="loginGoogle">Войти через Google</button>
     <button id="loginGithub">Войти через GitHub</button>
     <button id="signOutBtn" style="display:none;">Выйти</button>
@@ -103,7 +75,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-analytics.js";
     import { getAuth, signInWithPopup, signOut, GoogleAuthProvider, GithubAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
-    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
+    import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB067OnTYsV7s2SkVX_TF2c41PVdj3Vc30",
@@ -130,7 +102,6 @@
     const sendBtn = document.getElementById('sendBtn');
     const output = document.getElementById('output');
 
-    // Логика авторизации
     loginGoogleBtn.addEventListener('click', () => {
       signInWithPopup(auth, new GoogleAuthProvider()).catch(console.error);
     });
@@ -143,7 +114,6 @@
       signOut(auth).catch(console.error);
     });
 
-    // Изменение статуса
     onAuthStateChanged(auth, (user) => {
       if (user) {
         userStatus.textContent = "Вы вошли в систему";
@@ -160,11 +130,13 @@
       }
     });
 
-    // Работа с Базой Данных
+    // Запись сообщений как элементов списка (используем push)
     sendBtn.addEventListener('click', () => {
       const text = messageInput.value.trim();
       if (text) {
-        set(ref(db, 'shared/message'), {
+        const messagesRef = ref(db, 'messages');
+        const newMessageRef = push(messagesRef); // Генерирует уникальный ключ для сообщения
+        set(newMessageRef, {
           text: text,
           author: auth.currentUser ? (auth.currentUser.displayName || auth.currentUser.email) : "Аноним",
           timestamp: Date.now()
@@ -172,14 +144,23 @@
       }
     });
 
-    onValue(ref(db, 'shared/message'), (snapshot) => {
+    // Чтение всего списка в реальном времени
+    onValue(ref(db, 'messages'), (snapshot) => {
+      output.innerHTML = '';
       const data = snapshot.val();
-      output.textContent = data 
-        ? `"${data.text}" (Отправитель: ${data.author})` 
-        : "Сообщений пока нет.";
+      if (data) {
+        Object.keys(data).forEach(key => {
+          const msg = data[key];
+          const p = document.createElement('p');
+          p.innerHTML = `<strong>${msg.author}:</strong> ${msg.text}`;
+          output.appendChild(p);
+        });
+        output.scrollTop = output.scrollHeight; // Автопрокрутка к последнему сообщению
+      } else {
+        output.textContent = "Сообщений пока нет.";
+      }
     });
 
-    // Создание эффекта снегопада
     function createSnow() {
       for (let i = 0; i < 40; i++) {
         const flake = document.createElement('div');
@@ -196,6 +177,3 @@
   </script>
 </body>
 </html>
-
-
-
